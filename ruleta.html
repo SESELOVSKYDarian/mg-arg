@@ -1,0 +1,449 @@
+<!doctype html>
+<html class="dark" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MG Argentina | Ruleta</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ff2b2b",
+              ember: "#b90d0d",
+              bgdeep: "#080809",
+              ink: "#f4f4f5",
+              muted: "#9b9ba3",
+            },
+            fontFamily: {
+              display: ["Sora", "sans-serif"],
+              body: ["Manrope", "sans-serif"],
+            },
+            boxShadow: {
+              glow: "0 0 45px rgba(255,43,43,.26)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+        background:
+          radial-gradient(
+            circle at 16% 10%,
+            rgba(255, 43, 43, 0.14),
+            transparent 27%
+          ),
+          radial-gradient(
+            circle at 84% 86%,
+            rgba(255, 43, 43, 0.1),
+            transparent 24%
+          ),
+          #080809;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-logo .st0 {
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body class="text-ink min-h-screen">
+    <div
+      class="fixed top-[-140px] right-[-90px] w-[360px] h-[360px] rounded-full bg-primary/20 blur-[110px] pointer-events-none"
+    ></div>
+    <div
+      class="fixed bottom-[-170px] left-[-80px] w-[400px] h-[400px] rounded-full bg-primary/12 blur-[120px] pointer-events-none"
+    ></div>
+
+    <header class="glass border-b border-white/10 sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between"
+      >
+        <a
+          class="brand-link font-display text-lg md:text-xl font-extrabold uppercase tracking-tight"
+          href="index.html"
+        >
+          <svg
+            class="brand-logo"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 77 77"
+          >
+            <path
+              class="st0"
+              d="M76.65,24.21c-0.07-0.9-0.42-1.75-1.01-2.44c-1.54-1.79-5-5.69-9.82-10.51c-4.82-4.82-8.72-8.28-10.51-9.82c-0.68-0.59-1.54-0.95-2.44-1.01c-2.29-0.17-7.32-0.48-14.37-0.48c-7.05,0-12.08,0.31-14.37,0.48c-0.9,0.07-1.75,0.42-2.44,1.01c-1.79,1.54-5.69,5-10.51,9.82c-4.99,4.99-8.33,8.77-9.83,10.51c-0.59,0.68-0.94,1.53-1.01,2.43c-0.17,2.28-0.48,7.32-0.48,14.38c0,6.82,0.31,12.02,0.49,14.37c0.07,0.9,0.42,1.76,1.01,2.44c1.49,1.74,4.83,5.52,9.82,10.5c4.82,4.82,8.72,8.28,10.51,9.82c0.68,0.59,1.54,0.78,2.44,0.85c2.29,0.18,7.32,0.48,14.37,0.48s12.08-0.31,14.37-0.48c0.9-0.07,1.75-0.26,2.44-0.85c1.79-1.54,5.69-5,10.51-9.82c4.99-4.99,8.32-8.76,9.82-10.5c0.59-0.69,0.94-1.54,1.01-2.44c0.17-2.35,0.49-7.56,0.49-14.37C77.13,31.53,76.83,26.5,76.65,24.21z M73.61,51.92c-0.06,0.76-0.36,1.48-0.85,2.06c-1.34,1.57-4.44,5.08-9.11,9.75c-4.51,4.51-8.15,7.73-9.76,9.11c-0.58,0.5-1.3,0.8-2.06,0.86c-2.06,0.16-6.73,0.45-13.33,0.45s-11.27-0.29-13.33-0.45c-0.76-0.06-1.48-0.36-2.06-0.86c-1.61-1.38-5.24-4.6-9.76-9.11c-4.67-4.67-7.76-8.18-9.11-9.75c-0.5-0.58-0.8-1.3-0.85-2.06c-0.16-2.11-0.46-6.96-0.46-13.34c0-6.61,0.29-11.3,0.45-13.35c0.06-0.76,0.36-1.47,0.85-2.05c1.34-1.56,4.44-5.08,9.12-9.76c4.51-4.51,8.15-7.73,9.76-9.11c0.58-0.5,1.3-0.8,2.06-0.86C27.23,3.3,31.9,3.01,38.5,3.01c6.6,0,11.27,0.29,13.33,0.45c0.76,0.06,1.48,0.36,2.06,0.86c1.61,1.38,5.24,4.59,9.76,9.11c4.51,4.51,7.73,8.15,9.11,9.76c0.5,0.58,0.8,1.3,0.86,2.06c0.16,2.06,0.45,6.73,0.45,13.33C74.07,44.97,73.77,49.81,73.61,51.92z"
+            ></path>
+            <path
+              class="st0"
+              d="M69.32,31.29c-0.05-2.58-0.26-4.84-0.33-5.34c-0.11-0.21-0.39-0.52-0.56-0.71c-2.21-2.51-4.44-4.93-7.48-7.95c-5.9-5.87-9.06-8.65-9.84-9.2c-0.58-0.06-1.66-0.15-4.57-0.28c-2.32-0.1-5.25-0.17-5.5-0.15c-0.01,0.52-0.05,39.26-0.01,61.29c0,0.4,0.01,0.53,0.01,0.53s6.8,0.06,10.09-0.4c2.25-1.89,6.52-5.92,9.63-9.03c3.32-3.36,6.18-6.42,6.9-7.28c0.3-0.36,0.98-1.09,1.34-1.59c0.05-0.42,0.08-0.78,0.13-1.58c0.24-3.89,0.29-10.87,0.29-11.1c-0.3-0.02-10.48-0.01-10.71,0c-0.01,0.17,0.01,5.35,0.01,5.38c0.12,0.01,5,0,5.17,0c0,0.09-0.14,4.41-0.25,5.13c-0.39,0.54-1.01,1.1-1.7,1.88c-0.75,0.84-1.82,1.97-4.03,4.24c-2.77,2.83-7.07,6.86-8.99,8.56c0.02-0.26-0.05-49.79-0.02-50.29c0.51,0.42,1.71,1.53,2.05,1.84c2.34,2.2,4.78,4.44,6.77,6.52c2.91,3.04,5.82,6.2,5.94,6.42c0.04,0.23,0.16,2.87,0.16,3.09c0.2,0.02,5.27-0.01,5.47,0.01"
+            ></path>
+            <path
+              class="st0"
+              d="M28.04,69.23c0.82,0.04,4.16,0.23,7.23,0.24c0.27,0,0.61,0.01,0.75,0c0.01-0.29,0-0.43,0-0.69c0-22.6,0-60.52,0-60.52s-0.02-0.23-0.03-0.6c-0.21-0.01-1.83-0.04-3.88,0.06c-1.99,0.09-3.9,0.16-4.08,0.18c-0.07,0.17-2.57,5.27-5.12,11.61c-3.34,8.29-4.72,12.41-4.72,12.41s-0.12-0.16-1.16-1.92c-1.72-2.93-3.55-6.17-4.58-7.68c-0.18-0.26-0.5-0.72-0.5-0.72s-0.05,0.02-0.33,0.28c-0.59,0.55-2.95,3.23-3.45,3.81c-0.24,0.28-0.17,0.26-0.19,0.35c-0.04,0.54-0.33,4.86-0.39,11.5c-0.06,6.83,0.1,10.42,0.41,13.64c0.75,0.94,1.31,1.63,2.98,3.4c0.94,0.99,2.68,2.81,2.7,2.81c0,0-0.22-3.05-0.24-3.59c-0.21-4.24-0.38-8.17-0.41-13.07c-0.01-0.52-0.01-5.89-0.01-5.89l2.55,4.45l3.62,6.42l0.12,0.1c1.28-3.41,2.91-8.03,4.62-12.5c1.34-3.5,2.74-6.81,3.96-9.96c0.08-0.08,0.17-0.37,0.17-0.37s0.04,6.16,0,7.28c0,17.73-0.01,29.31,0.01,38.96"
+            ></path>
+          </svg>
+          <span>MG Mar del Plata</span>
+        </a>
+        <button
+          class="md:hidden p-2 rounded-lg border border-white/15"
+          id="navToggle"
+          type="button"
+        >
+          &#9776;
+        </button>
+        <nav class="hidden md:flex items-center gap-2 text-sm font-semibold">
+          <a
+            class="px-4 py-2 rounded-lg text-slate-300 hover:bg-white/10"
+            href="index.html"
+            >Registro</a
+          >
+          <a
+            class="px-4 py-2 rounded-lg bg-primary/15 text-primary border border-primary/35"
+            href="ruleta.html"
+            >Ruleta</a
+          >
+          <a
+            class="px-4 py-2 rounded-lg text-slate-300 hover:bg-white/10"
+            href="panel.html"
+            >Panel</a
+          >
+        </nav>
+      </div>
+      <div class="hidden md:hidden px-4 pb-4" id="mobileNav">
+        <div class="glass rounded-xl p-2 space-y-1">
+          <a
+            class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10"
+            href="index.html"
+            >Registro</a
+          >
+          <a
+            class="block px-3 py-2 rounded-lg bg-primary/15 text-primary border border-primary/35"
+            href="ruleta.html"
+            >Ruleta</a
+          >
+          <a
+            class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10"
+            href="panel.html"
+            >Panel</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 relative z-10">
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div class="text-center lg:text-left">
+          <h2
+            class="font-display text-4xl md:text-6xl font-extrabold leading-tight"
+          >
+            Gira y gana <span class="text-primary">con MG</span>
+          </h2>
+          <p class="text-muted mt-4 max-w-xl">
+            ¡Pon a prueba tu suerte en la ruleta y llévate increíbles premios!
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center glass rounded-2xl p-6 md:p-8">
+          <div
+            class="relative w-full max-w-[520px] aspect-square cursor-pointer select-none"
+            id="wheelArea"
+            title="Toca la ruleta para girar"
+          >
+            <div
+              class="absolute -top-7 left-1/2 -translate-x-1/2 z-30 text-primary text-7xl leading-none"
+            >
+              &#9660;
+            </div>
+            <div
+              class="absolute inset-0 rounded-full border-8 border-[#1a1a1d] shadow-glow"
+            ></div>
+            <canvas
+              class="w-full h-full rounded-full border-8 border-[#1a1a1d] bg-[#101012]"
+              height="520"
+              id="wheelCanvas"
+              width="520"
+            ></canvas>
+            <div
+              class="absolute inset-0 pointer-events-none flex items-center justify-center"
+            >
+              <div
+                class="w-24 h-24 rounded-full bg-[#121216] border-4 border-primary shadow-glow"
+              ></div>
+            </div>
+          </div>
+          <button
+            class="mt-8 w-full max-w-[320px] bg-primary hover:bg-ember text-white py-4 rounded-xl font-black text-lg tracking-widest uppercase transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+            id="spinBtn"
+            type="button"
+          >
+            Girar ahora
+          </button>
+          <p class="mt-2 text-xs text-muted">
+            También puedes tocar la ruleta para girar.
+          </p>
+          <p
+            class="mt-3 text-center text-sm text-slate-200 min-h-[24px]"
+            id="resultText"
+          ></p>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h3 class="font-display text-2xl font-bold mb-5">
+          Premios configurados
+        </h3>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          id="segmentsList"
+        ></div>
+      </section>
+
+      <section class="mt-14 border-y border-white/10 py-14">
+        <h3 class="font-display text-3xl font-bold mb-8">Premios destacados</h3>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+          id="featuredPrizes"
+        ></div>
+      </section>
+
+      <section class="mt-14 max-w-4xl">
+        <h3 class="font-display text-2xl font-bold mb-6">
+          Términos y condiciones
+        </h3>
+        <div class="space-y-5 text-sm leading-relaxed text-muted">
+          <p>
+            Promoción válida en todo el territorio de la República Argentina
+            durante el periodo indicado por MG Argentina o hasta agotar stock de
+            premios.
+          </p>
+          <p>
+            Cada usuario registrado tiene derecho a un (1) giro por día. Los
+            premios no son canjeables por dinero en efectivo ni transferibles a
+            terceros.
+          </p>
+          <p>
+            Los datos personales recolectados se utilizan para fines
+            promocionales y comerciales, de acuerdo con la normativa local de
+            protección de datos personales.
+          </p>
+          <p class="border-t border-white/10 pt-5 italic">
+            Para consultas técnicas sobre la ruleta, contacta a
+            promociones@mgargentina.com.ar
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        document
+          .getElementById("navToggle")
+          .addEventListener("click", function () {
+            document.getElementById("mobileNav").classList.toggle("hidden");
+          });
+
+        const WHEEL_KEY = "mg_argentina_ruleta_config";
+        const DEFAULT_COLORS = [
+          "#1d0f0f",
+          "#121214",
+          "#2a0f0f",
+          "#151518",
+          "#3a1212",
+          "#1c1c20",
+        ];
+        const DEFAULT_CONFIG = {
+          segments: [
+            { text: "Service 10% OFF", image: "" },
+            { text: "Merch MG", image: "" },
+            { text: "Test Drive", image: "" },
+            { text: "Try Again", image: "" },
+            { text: "Kit Seguridad", image: "" },
+            { text: "Repuestos", image: "" },
+          ],
+        };
+
+        const canvas = document.getElementById("wheelCanvas");
+        const ctx = canvas.getContext("2d");
+        const spinBtn = document.getElementById("spinBtn");
+        const wheelArea = document.getElementById("wheelArea");
+        const resultText = document.getElementById("resultText");
+        const segmentsList = document.getElementById("segmentsList");
+        const featuredPrizes = document.getElementById("featuredPrizes");
+        let config = loadConfig();
+        let rotation = 0;
+        let spinning = false;
+        const imageCache = new Map();
+
+        function loadConfig() {
+          try {
+            const raw = localStorage.getItem(WHEEL_KEY);
+            if (!raw) return DEFAULT_CONFIG;
+            const parsed = JSON.parse(raw);
+            const clean = (
+              Array.isArray(parsed.segments) ? parsed.segments : []
+            )
+              .map((s) => ({
+                text: String((s && s.text) || "").trim(),
+                image: String((s && s.image) || "").trim(),
+              }))
+              .filter((s) => s.text);
+            return clean.length < 2 ? DEFAULT_CONFIG : { segments: clean };
+          } catch (_error) {
+            return DEFAULT_CONFIG;
+          }
+        }
+        function drawWheel() {
+          const n = config.segments.length;
+          const center = canvas.width / 2;
+          const radius = center - 8;
+          const segAngle = (Math.PI * 2) / n;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.save();
+          ctx.translate(center, center);
+          ctx.rotate(rotation);
+          for (let i = 0; i < n; i += 1) {
+            const start = -Math.PI / 2 + i * segAngle;
+            const end = start + segAngle;
+            const mid = (start + end) / 2;
+            const seg = config.segments[i];
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, radius, start, end);
+            ctx.closePath();
+            ctx.fillStyle = DEFAULT_COLORS[i % DEFAULT_COLORS.length];
+            ctx.fill();
+            ctx.save();
+            ctx.rotate(mid);
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#f8f8f8";
+            ctx.font = "700 15px Manrope, sans-serif";
+            ctx.fillText(
+              seg.text.length > 18 ? seg.text.slice(0, 18) + "..." : seg.text,
+              radius * 0.62,
+              5,
+            );
+            ctx.restore();
+            if (seg.image) {
+              const img = getImage(seg.image);
+              if (img && img.complete && img.naturalWidth > 0) {
+                const x = Math.cos(mid) * radius * 0.8;
+                const y = Math.sin(mid) * radius * 0.8;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                ctx.drawImage(img, x - 22, y - 22, 44, 44);
+                ctx.restore();
+              }
+            }
+          }
+          ctx.restore();
+        }
+        function getImage(url) {
+          if (!url) return null;
+          if (imageCache.has(url)) return imageCache.get(url);
+          const img = new Image();
+          img.onload = drawWheel;
+          img.onerror = function () {};
+          img.src = url;
+          imageCache.set(url, img);
+          return img;
+        }
+        function normalizeRotation(value) {
+          const twoPi = Math.PI * 2;
+          return ((value % twoPi) + twoPi) % twoPi;
+        }
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+        function spinWheel() {
+          if (spinning) return;
+          spinning = true;
+          spinBtn.disabled = true;
+          resultText.textContent = "Girando...";
+          const n = config.segments.length;
+          const segAngle = (Math.PI * 2) / n;
+          const winnerIndex = Math.floor(Math.random() * n);
+          const spins = 6 + Math.floor(Math.random() * 2);
+          const deltaNorm = normalizeRotation(
+            normalizeRotation(-(winnerIndex + 0.5) * segAngle) -
+              normalizeRotation(rotation),
+          );
+          const finalRotation = rotation + spins * Math.PI * 2 + deltaNorm;
+          const startRotation = rotation;
+          const duration = 5600;
+          const start = performance.now();
+          function frame(now) {
+            const p = Math.min(1, (now - start) / duration);
+            rotation =
+              startRotation + (finalRotation - startRotation) * easeOutCubic(p);
+            drawWheel();
+            if (p < 1) requestAnimationFrame(frame);
+            else {
+              spinning = false;
+              spinBtn.disabled = false;
+              resultText.textContent =
+                "Resultado: " + config.segments[winnerIndex].text;
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+        function renderSegmentsList() {
+          segmentsList.innerHTML = config.segments
+            .map((seg, idx) => {
+              const imageHtml = seg.image
+                ? `<img src="${seg.image}" alt="" class="w-10 h-10 rounded-md object-cover border border-white/10" onerror="this.style.display='none'" />`
+                : `<div class="w-10 h-10 rounded-md bg-white/5 border border-white/10"></div>`;
+              return `<article class="glass p-4 rounded-xl"><div class="flex items-center gap-3">${imageHtml}<div><p class="text-xs text-muted">División ${idx + 1}</p><p class="font-semibold">${seg.text}</p></div></div></article>`;
+            })
+            .join("");
+        }
+        function renderFeaturedPrizes() {
+          featuredPrizes.innerHTML = config.segments
+            .slice(0, 4)
+            .map((seg) => {
+              const media = seg.image
+                ? `<img src="${seg.image}" alt="" class="w-16 h-16 rounded-full object-cover border border-white/10" onerror="this.style.display='none'" />`
+                : `<div class="w-16 h-16 rounded-full bg-primary/20 border border-primary/30"></div>`;
+              return `<article class="glass p-5 rounded-xl hover:border-primary/45 transition-all"><div class="flex items-center gap-3 mb-3">${media}<h4 class="font-semibold">${seg.text}</h4></div><p class="text-sm text-muted">Premio disponible en la ruleta promocional.</p></article>`;
+            })
+            .join("");
+        }
+        window.addEventListener("storage", function (event) {
+          if (event.key !== WHEEL_KEY) return;
+          config = loadConfig();
+          drawWheel();
+          renderSegmentsList();
+          renderFeaturedPrizes();
+          resultText.textContent = "Configuración actualizada desde panel.";
+        });
+        spinBtn.addEventListener("click", spinWheel);
+        wheelArea.addEventListener("click", spinWheel);
+        wheelArea.addEventListener("touchstart", spinWheel, { passive: true });
+        drawWheel();
+        renderSegmentsList();
+        renderFeaturedPrizes();
+      })();
+    </script>
+  </body>
+</html>

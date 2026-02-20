@@ -1,0 +1,588 @@
+<!doctype html>
+<html class="dark" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MG Argentina | Panel admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ff2b2b",
+              ember: "#b90d0d",
+              bgdeep: "#080809",
+              ink: "#f4f4f5",
+              muted: "#9b9ba3",
+            },
+            fontFamily: {
+              display: ["Sora", "sans-serif"],
+              body: ["Manrope", "sans-serif"],
+            },
+            boxShadow: {
+              glow: "0 0 42px rgba(255,43,43,.26)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+        background: radial-gradient(circle at 12% 12%, rgba(255, 43, 43, 0.13), transparent 28%),
+          radial-gradient(circle at 88% 86%, rgba(255, 43, 43, 0.1), transparent 24%), #080809;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+      }
+      .field-dark {
+        background: rgba(255, 255, 255, 0.03) !important;
+        color: #f4f4f5 !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+      }
+      .field-dark::placeholder {
+        color: #80808b;
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-logo .st0 {
+        fill: currentColor;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #451818;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #ff2b2b;
+      }
+    </style>
+  </head>
+  <body class="text-ink antialiased">
+    <div class="fixed top-[-150px] left-[-90px] w-[360px] h-[360px] rounded-full bg-primary/20 blur-[110px] pointer-events-none"></div>
+    <div class="fixed bottom-[-170px] right-[-100px] w-[420px] h-[420px] rounded-full bg-primary/12 blur-[120px] pointer-events-none"></div>
+
+    <header class="glass border-b border-white/10 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
+        <a class="brand-link font-display text-lg md:text-xl font-extrabold uppercase tracking-tight" href="index.html">
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 77">
+            <path class="st0" d="M76.65,24.21c-0.07-0.9-0.42-1.75-1.01-2.44c-1.54-1.79-5-5.69-9.82-10.51c-4.82-4.82-8.72-8.28-10.51-9.82c-0.68-0.59-1.54-0.95-2.44-1.01c-2.29-0.17-7.32-0.48-14.37-0.48c-7.05,0-12.08,0.31-14.37,0.48c-0.9,0.07-1.75,0.42-2.44,1.01c-1.79,1.54-5.69,5-10.51,9.82c-4.99,4.99-8.33,8.77-9.83,10.51c-0.59,0.68-0.94,1.53-1.01,2.43c-0.17,2.28-0.48,7.32-0.48,14.38c0,6.82,0.31,12.02,0.49,14.37c0.07,0.9,0.42,1.76,1.01,2.44c1.49,1.74,4.83,5.52,9.82,10.5c4.82,4.82,8.72,8.28,10.51,9.82c0.68,0.59,1.54,0.78,2.44,0.85c2.29,0.18,7.32,0.48,14.37,0.48s12.08-0.31,14.37-0.48c0.9-0.07,1.75-0.26,2.44-0.85c1.79-1.54,5.69-5,10.51-9.82c4.99-4.99,8.32-8.76,9.82-10.5c0.59-0.69,0.94-1.54,1.01-2.44c0.17-2.35,0.49-7.56,0.49-14.37C77.13,31.53,76.83,26.5,76.65,24.21z M73.61,51.92c-0.06,0.76-0.36,1.48-0.85,2.06c-1.34,1.57-4.44,5.08-9.11,9.75c-4.51,4.51-8.15,7.73-9.76,9.11c-0.58,0.5-1.3,0.8-2.06,0.86c-2.06,0.16-6.73,0.45-13.33,0.45s-11.27-0.29-13.33-0.45c-0.76-0.06-1.48-0.36-2.06-0.86c-1.61-1.38-5.24-4.6-9.76-9.11c-4.67-4.67-7.76-8.18-9.11-9.75c-0.5-0.58-0.8-1.3-0.85-2.06c-0.16-2.11-0.46-6.96-0.46-13.34c0-6.61,0.29-11.3,0.45-13.35c0.06-0.76,0.36-1.47,0.85-2.05c1.34-1.56,4.44-5.08,9.12-9.76c4.51-4.51,8.15-7.73,9.76-9.11c0.58-0.5,1.3-0.8,2.06-0.86C27.23,3.3,31.9,3.01,38.5,3.01c6.6,0,11.27,0.29,13.33,0.45c0.76,0.06,1.48,0.36,2.06,0.86c1.61,1.38,5.24,4.59,9.76,9.11c4.51,4.51,7.73,8.15,9.11,9.76c0.5,0.58,0.8,1.3,0.86,2.06c0.16,2.06,0.45,6.73,0.45,13.33C74.07,44.97,73.77,49.81,73.61,51.92z"></path>
+            <path class="st0" d="M69.32,31.29c-0.05-2.58-0.26-4.84-0.33-5.34c-0.11-0.21-0.39-0.52-0.56-0.71c-2.21-2.51-4.44-4.93-7.48-7.95c-5.9-5.87-9.06-8.65-9.84-9.2c-0.58-0.06-1.66-0.15-4.57-0.28c-2.32-0.1-5.25-0.17-5.5-0.15c-0.01,0.52-0.05,39.26-0.01,61.29c0,0.4,0.01,0.53,0.01,0.53s6.8,0.06,10.09-0.4c2.25-1.89,6.52-5.92,9.63-9.03c3.32-3.36,6.18-6.42,6.9-7.28c0.3-0.36,0.98-1.09,1.34-1.59c0.05-0.42,0.08-0.78,0.13-1.58c0.24-3.89,0.29-10.87,0.29-11.1c-0.3-0.02-10.48-0.01-10.71,0c-0.01,0.17,0.01,5.35,0.01,5.38c0.12,0.01,5,0,5.17,0c0,0.09-0.14,4.41-0.25,5.13c-0.39,0.54-1.01,1.1-1.7,1.88c-0.75,0.84-1.82,1.97-4.03,4.24c-2.77,2.83-7.07,6.86-8.99,8.56c0.02-0.26-0.05-49.79-0.02-50.29c0.51,0.42,1.71,1.53,2.05,1.84c2.34,2.2,4.78,4.44,6.77,6.52c2.91,3.04,5.82,6.2,5.94,6.42c0.04,0.23,0.16,2.87,0.16,3.09c0.2,0.02,5.27-0.01,5.47,0.01"></path>
+            <path class="st0" d="M28.04,69.23c0.82,0.04,4.16,0.23,7.23,0.24c0.27,0,0.61,0.01,0.75,0c0.01-0.29,0-0.43,0-0.69c0-22.6,0-60.52,0-60.52s-0.02-0.23-0.03-0.6c-0.21-0.01-1.83-0.04-3.88,0.06c-1.99,0.09-3.9,0.16-4.08,0.18c-0.07,0.17-2.57,5.27-5.12,11.61c-3.34,8.29-4.72,12.41-4.72,12.41s-0.12-0.16-1.16-1.92c-1.72-2.93-3.55-6.17-4.58-7.68c-0.18-0.26-0.5-0.72-0.5-0.72s-0.05,0.02-0.33,0.28c-0.59,0.55-2.95,3.23-3.45,3.81c-0.24,0.28-0.17,0.26-0.19,0.35c-0.04,0.54-0.33,4.86-0.39,11.5c-0.06,6.83,0.1,10.42,0.41,13.64c0.75,0.94,1.31,1.63,2.98,3.4c0.94,0.99,2.68,2.81,2.7,2.81c0,0-0.22-3.05-0.24-3.59c-0.21-4.24-0.38-8.17-0.41-13.07c-0.01-0.52-0.01-5.89-0.01-5.89l2.55,4.45l3.62,6.42l0.12,0.1c1.28-3.41,2.91-8.03,4.62-12.5c1.34-3.5,2.74-6.81,3.96-9.96c0.08-0.08,0.17-0.37,0.17-0.37s0.04,6.16,0,7.28c0,17.73-0.01,29.31,0.01,38.96"></path>
+          </svg>
+          <span>MG Mar del Plata</span>
+        </a>
+        <button class="md:hidden p-2 rounded-lg border border-white/15" id="navToggle" type="button">&#9776;</button>
+        <nav class="hidden md:flex items-center gap-2 text-sm font-semibold">
+          <a class="px-4 py-2 rounded-lg text-slate-300 hover:bg-white/10" href="index.html">Registro</a>
+          <a class="px-4 py-2 rounded-lg text-slate-300 hover:bg-white/10" href="ruleta.html">Ruleta</a>
+          <a class="px-4 py-2 rounded-lg bg-primary/15 text-primary border border-primary/35" href="panel.html">Panel</a>
+        </nav>
+      </div>
+      <div class="hidden md:hidden px-4 pb-4" id="mobileNav">
+        <div class="glass rounded-xl p-2 space-y-1">
+          <a class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10" href="index.html">Registro</a>
+          <a class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10" href="ruleta.html">Ruleta</a>
+          <a class="block px-3 py-2 rounded-lg bg-primary/15 text-primary border border-primary/35" href="panel.html">Panel</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 relative z-10">
+      <section class="flex flex-col gap-4 md:gap-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h1 class="font-display text-2xl md:text-3xl font-bold">Panel de administración</h1>
+            <p class="text-sm text-muted" id="headerSubtitle">Módulo de registros</p>
+          </div>
+          <button
+            class="bg-primary hover:bg-ember text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-glow"
+            id="btnExportExcel"
+            type="button"
+          >
+            Exportar registros
+          </button>
+        </div>
+
+        <div class="glass rounded-xl p-2 grid grid-cols-2 md:w-fit gap-2">
+          <button
+            class="view-btn px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary/15 text-primary border border-primary/35"
+            data-view="registros"
+            type="button"
+          >
+            Registros
+          </button>
+          <button class="view-btn px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10" data-view="ruleta" type="button">
+            Config ruleta
+          </button>
+        </div>
+      </section>
+
+      <section class="mt-6" id="view-registros">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6">
+          <article class="glass rounded-2xl p-5">
+            <p class="text-sm text-muted">Total registros</p>
+            <h3 class="font-display text-3xl font-bold mt-2" id="totalRecords">0</h3>
+          </article>
+          <article class="glass rounded-2xl p-5">
+            <p class="text-sm text-muted">Nuevos hoy</p>
+            <h3 class="font-display text-3xl font-bold mt-2" id="newToday">0</h3>
+          </article>
+          <article class="glass rounded-2xl p-5">
+            <p class="text-sm text-muted">Tasa de conversión</p>
+            <h3 class="font-display text-3xl font-bold mt-2" id="conversionRate">0%</h3>
+          </article>
+        </div>
+
+        <section class="glass rounded-2xl overflow-hidden">
+          <div class="p-4 md:p-6 border-b border-white/10 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <input class="field-dark w-full xl:w-96 px-4 py-2.5 rounded-xl text-sm focus:ring-primary focus:border-primary" id="searchInput" placeholder="Buscar por nombre, email, dni o localidad..." type="text" />
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="px-4 py-2.5 glass rounded-xl text-sm font-semibold" id="btnClearSearch" type="button">Limpiar filtro</button>
+              <button class="px-4 py-2.5 bg-primary/15 text-primary border border-primary/30 rounded-xl text-sm font-bold" id="btnDeleteSelected" type="button">Eliminar selección</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left min-w-[980px]">
+              <thead>
+                <tr class="bg-white/5 text-muted text-xs font-bold uppercase tracking-wider">
+                  <th class="px-4 md:px-6 py-4"><input class="rounded border-white/20 text-primary focus:ring-primary bg-transparent" id="selectAll" type="checkbox" /></th>
+                  <th class="px-4 md:px-6 py-4">Nombre</th>
+                  <th class="px-4 md:px-6 py-4">Localidad</th>
+                  <th class="px-4 md:px-6 py-4">DNI</th>
+                  <th class="px-4 md:px-6 py-4">Email</th>
+                  <th class="px-4 md:px-6 py-4">Teléfono</th>
+                  <th class="px-4 md:px-6 py-4">Interés</th>
+                  <th class="px-4 md:px-6 py-4">Fecha registro</th>
+                  <th class="px-4 md:px-6 py-4 text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-sm" id="recordsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="px-4 md:px-6 py-4 border-t border-white/10">
+            <p class="text-xs text-muted font-bold" id="tableStatus">Mostrando 0 registros</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="hidden mt-6 glass rounded-2xl p-4 md:p-6" id="view-ruleta">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-display text-xl font-bold">Configuración de ruleta</h3>
+            <p class="text-sm text-muted">Sube imagen por división (opcional). Se guarda localmente.</p>
+          </div>
+          <a class="inline-flex items-center justify-center px-4 py-2 rounded-xl border border-primary/30 text-primary text-sm font-semibold hover:bg-primary/10" href="ruleta.html">Abrir ruleta</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-muted">Cantidad de divisiones</label>
+            <input class="field-dark mt-1 w-full rounded-xl" id="segmentsCount" max="16" min="2" type="number" value="6" />
+          </div>
+          <div class="md:col-span-2 flex flex-wrap items-end gap-3">
+            <button class="px-4 py-2.5 rounded-xl glass text-sm font-semibold" id="btnApplyCount" type="button">Aplicar cantidad</button>
+            <button class="px-4 py-2.5 rounded-xl glass text-sm font-semibold" id="btnAddSegment" type="button">Agregar división</button>
+          </div>
+        </div>
+
+        <div class="mt-5 overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left min-w-[900px]">
+            <thead>
+              <tr class="text-xs uppercase tracking-wider text-muted">
+                <th class="py-3 pr-3">#</th>
+                <th class="py-3 pr-3">Texto</th>
+                <th class="py-3 pr-3">Imagen</th>
+                <th class="py-3 pr-3">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="wheelConfigRows"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button class="px-5 py-2.5 bg-primary hover:bg-ember text-white rounded-xl text-sm font-bold shadow-glow" id="btnSaveWheelConfig" type="button">Guardar configuración</button>
+          <button class="px-5 py-2.5 glass rounded-xl text-sm font-semibold" id="btnResetWheelConfig" type="button">Restaurar por defecto</button>
+          <p class="text-sm font-semibold min-h-[20px]" id="wheelConfigMessage"></p>
+        </div>
+      </section>
+    </main>
+
+    <div class="hidden fixed inset-0 z-50 items-center justify-center p-4" id="deleteModal">
+      <div class="absolute inset-0 bg-black/70" id="deleteModalBackdrop"></div>
+      <div class="relative w-full max-w-md rounded-2xl glass p-6">
+        <h4 class="font-display text-lg font-bold mb-2">Confirmar eliminación</h4>
+        <p class="text-sm text-slate-300" id="deleteModalText">¿Seguro que quieres eliminar estos registros?</p>
+        <div class="mt-5 flex justify-end gap-2">
+          <button class="px-4 py-2.5 rounded-xl glass text-sm font-semibold" id="btnCancelDelete" type="button">Cancelar</button>
+          <button class="px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-ember" id="btnConfirmDelete" type="button">Sí, eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "mg_argentina_registros";
+        const WHEEL_KEY = "mg_argentina_ruleta_config";
+        const DEFAULT_WHEEL = {
+          segments: [
+            { text: "Service 10% OFF", image: "" },
+            { text: "Merch MG", image: "" },
+            { text: "Test Drive", image: "" },
+            { text: "Try Again", image: "" },
+            { text: "Kit Seguridad", image: "" },
+            { text: "Repuestos", image: "" },
+          ],
+        };
+
+        const navToggle = document.getElementById("navToggle");
+        const mobileNav = document.getElementById("mobileNav");
+        navToggle.addEventListener("click", function () {
+          mobileNav.classList.toggle("hidden");
+        });
+
+        const tableBody = document.getElementById("recordsTableBody");
+        const totalRecordsEl = document.getElementById("totalRecords");
+        const newTodayEl = document.getElementById("newToday");
+        const conversionRateEl = document.getElementById("conversionRate");
+        const tableStatusEl = document.getElementById("tableStatus");
+        const searchInput = document.getElementById("searchInput");
+        const selectAll = document.getElementById("selectAll");
+        const headerSubtitle = document.getElementById("headerSubtitle");
+        const exportBtn = document.getElementById("btnExportExcel");
+
+        const segmentsCountInput = document.getElementById("segmentsCount");
+        const wheelRowsEl = document.getElementById("wheelConfigRows");
+        const wheelMsg = document.getElementById("wheelConfigMessage");
+
+        const deleteModal = document.getElementById("deleteModal");
+        const deleteModalText = document.getElementById("deleteModalText");
+        const deleteBackdrop = document.getElementById("deleteModalBackdrop");
+        const btnConfirmDelete = document.getElementById("btnConfirmDelete");
+        const btnCancelDelete = document.getElementById("btnCancelDelete");
+
+        let records = [];
+        let filteredRecords = [];
+        let wheelConfig = loadWheelConfig();
+        let pendingDeleteIds = [];
+
+        function readRecords() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_error) {
+            return [];
+          }
+        }
+        function writeRecords(nextRecords) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextRecords));
+        }
+        function escapeHtml(text) {
+          return String(text || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+        function formatDate(isoString) {
+          const d = new Date(isoString);
+          return Number.isNaN(d.getTime()) ? "-" : d.toLocaleString("es-AR");
+        }
+        function isToday(isoString) {
+          const d = new Date(isoString);
+          if (Number.isNaN(d.getTime())) return false;
+          const now = new Date();
+          return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        }
+
+        function setView(view) {
+          const registrosVisible = view !== "ruleta";
+          document.getElementById("view-registros").classList.toggle("hidden", !registrosVisible);
+          document.getElementById("view-ruleta").classList.toggle("hidden", registrosVisible);
+          headerSubtitle.textContent = registrosVisible ? "Módulo de registros" : "Módulo de configuración de ruleta";
+          exportBtn.classList.toggle("hidden", !registrosVisible);
+          document.querySelectorAll(".view-btn").forEach((btn) => {
+            const active = btn.dataset.view === (registrosVisible ? "registros" : "ruleta");
+            btn.classList.toggle("bg-primary/15", active);
+            btn.classList.toggle("text-primary", active);
+            btn.classList.toggle("border", active);
+            btn.classList.toggle("border-primary/35", active);
+          });
+        }
+
+        function updateStats() {
+          const total = records.length;
+          const today = records.filter((r) => isToday(r.createdAt)).length;
+          const conv = total > 0 ? ((today / total) * 100).toFixed(1) : "0.0";
+          totalRecordsEl.textContent = String(total);
+          newTodayEl.textContent = String(today);
+          conversionRateEl.textContent = conv + "%";
+        }
+        function renderTable() {
+          if (!filteredRecords.length) {
+            tableBody.innerHTML = '<tr><td class="px-6 py-6 text-slate-400 text-center" colspan="9">No hay registros para mostrar.</td></tr>';
+            tableStatusEl.textContent = "Mostrando 0 registros";
+            return;
+          }
+          tableBody.innerHTML = filteredRecords
+            .map(
+              (r) => `<tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-4 md:px-6 py-4"><input class="row-check rounded border-white/20 text-primary focus:ring-primary bg-transparent" type="checkbox" data-id="${escapeHtml(r.id)}" /></td>
+                  <td class="px-4 md:px-6 py-4 font-semibold">${escapeHtml(r.fullName)}</td>
+                  <td class="px-4 md:px-6 py-4 text-slate-300">${escapeHtml(r.city)}</td>
+                  <td class="px-4 md:px-6 py-4 text-slate-300">${escapeHtml(r.dni)}</td>
+                  <td class="px-4 md:px-6 py-4 text-primary">${escapeHtml(r.email)}</td>
+                  <td class="px-4 md:px-6 py-4 text-slate-300">${escapeHtml(r.phone)}</td>
+                  <td class="px-4 md:px-6 py-4 text-slate-300">${escapeHtml(r.interest || "-")}</td>
+                  <td class="px-4 md:px-6 py-4 text-slate-300">${escapeHtml(formatDate(r.createdAt))}</td>
+                  <td class="px-4 md:px-6 py-4 text-center"><button class="btn-delete-one p-1 text-slate-200 hover:text-primary transition-colors" type="button" data-id="${escapeHtml(r.id)}">Eliminar</button></td>
+                </tr>`
+            )
+            .join("");
+          tableStatusEl.textContent = `Mostrando ${filteredRecords.length} registro(s) de ${records.length}`;
+        }
+        function applyFilter() {
+          const q = searchInput.value.trim().toLowerCase();
+          filteredRecords = !q
+            ? [...records]
+            : records.filter((r) => (r.fullName || "").toLowerCase().includes(q) || (r.email || "").toLowerCase().includes(q) || (r.dni || "").toLowerCase().includes(q) || (r.city || "").toLowerCase().includes(q));
+          selectAll.checked = false;
+          renderTable();
+        }
+        function reloadRecords() {
+          records = readRecords();
+          updateStats();
+          applyFilter();
+        }
+        function deleteByIds(ids) {
+          if (!ids.length) return;
+          records = records.filter((r) => !ids.includes(r.id));
+          writeRecords(records);
+          reloadRecords();
+        }
+
+        function openDeleteModal(ids) {
+          pendingDeleteIds = ids;
+          deleteModalText.textContent = ids.length === 1 ? "¿Seguro que quieres eliminar este registro?" : `¿Seguro que quieres eliminar ${ids.length} registros?`;
+          deleteModal.classList.remove("hidden");
+          deleteModal.classList.add("flex");
+        }
+        function closeDeleteModal() {
+          deleteModal.classList.add("hidden");
+          deleteModal.classList.remove("flex");
+          pendingDeleteIds = [];
+        }
+
+        function exportToExcel() {
+          if (!records.length) return alert("No hay registros para exportar.");
+          const rows = records.map((r) => ({
+            Nombre: r.fullName || "",
+            Localidad: r.city || "",
+            DNI: r.dni || "",
+            Email: r.email || "",
+            Telefono: r.phone || "",
+            Interes: r.interest || "",
+            FechaRegistro: formatDate(r.createdAt),
+          }));
+          const ws = XLSX.utils.json_to_sheet(rows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Registros");
+          XLSX.writeFile(wb, `registros_mg_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        }
+
+        function deepClone(obj) {
+          return JSON.parse(JSON.stringify(obj));
+        }
+        function loadWheelConfig() {
+          try {
+            const raw = localStorage.getItem(WHEEL_KEY);
+            if (!raw) return deepClone(DEFAULT_WHEEL);
+            const parsed = JSON.parse(raw);
+            const segments = Array.isArray(parsed.segments) ? parsed.segments : [];
+            const clean = segments.map((s) => ({ text: String((s && s.text) || "").trim(), image: String((s && s.image) || "").trim() }));
+            if (clean.filter((s) => s.text).length < 2) return deepClone(DEFAULT_WHEEL);
+            return { segments: clean };
+          } catch (_error) {
+            return deepClone(DEFAULT_WHEEL);
+          }
+        }
+        function saveWheelConfig(config) {
+          localStorage.setItem(WHEEL_KEY, JSON.stringify(config));
+        }
+        function showWheelMessage(text, ok) {
+          wheelMsg.textContent = text;
+          wheelMsg.classList.remove("text-emerald-400", "text-red-400");
+          wheelMsg.classList.add(ok ? "text-emerald-400" : "text-red-400");
+        }
+        function syncTextDraftFromInputs() {
+          wheelRowsEl.querySelectorAll('input[data-field="text"]').forEach((input) => {
+            const i = Number(input.dataset.index);
+            if (wheelConfig.segments[i]) wheelConfig.segments[i].text = input.value;
+          });
+        }
+        function renderWheelRows() {
+          segmentsCountInput.value = String(wheelConfig.segments.length);
+          wheelRowsEl.innerHTML = wheelConfig.segments
+            .map((s, i) => {
+              const preview = s.image ? `<img src="${s.image}" class="w-11 h-11 rounded-lg object-cover border border-white/15" alt="preview" />` : `<div class="w-11 h-11 rounded-lg border border-white/15 bg-white/5"></div>`;
+              return `<tr class="border-t border-white/10">
+                  <td class="py-3 pr-3 text-sm">${i + 1}</td>
+                  <td class="py-3 pr-3"><input data-field="text" data-index="${i}" value="${escapeHtml(s.text)}" class="field-dark w-full rounded-xl text-sm" type="text" placeholder="Texto de la división" /></td>
+                  <td class="py-3 pr-3">
+                    <div class="flex items-center gap-3">
+                      ${preview}
+                      <input class="field-dark text-xs w-[220px] file:mr-3 file:rounded-lg file:border-0 file:bg-primary/20 file:text-primary file:px-3 file:py-1.5" data-field="image-file" data-index="${i}" type="file" accept="image/*" />
+                      <button class="btn-clear-image px-2.5 py-1.5 rounded-lg glass text-xs" data-index="${i}" type="button">Quitar</button>
+                    </div>
+                  </td>
+                  <td class="py-3 pr-3"><button class="btn-remove-segment px-3 py-2 rounded-xl glass text-xs font-semibold" type="button" data-index="${i}">Quitar división</button></td>
+                </tr>`;
+            })
+            .join("");
+        }
+        function syncWheelFromInputs() {
+          syncTextDraftFromInputs();
+          const next = wheelConfig.segments.map((s) => ({ text: String(s.text || "").trim(), image: String(s.image || "").trim() })).filter((s) => s.text);
+          if (next.length < 2) return null;
+          wheelConfig = { segments: next };
+          return wheelConfig;
+        }
+        function fileToDataURL(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+            reader.readAsDataURL(file);
+          });
+        }
+
+        document.querySelectorAll(".view-btn").forEach((btn) =>
+          btn.addEventListener("click", function () {
+            setView(btn.dataset.view);
+          })
+        );
+        exportBtn.addEventListener("click", exportToExcel);
+        document.getElementById("btnClearSearch").addEventListener("click", function () {
+          searchInput.value = "";
+          applyFilter();
+        });
+        document.getElementById("btnDeleteSelected").addEventListener("click", function () {
+          const ids = Array.from(document.querySelectorAll(".row-check:checked")).map((i) => i.dataset.id);
+          if (!ids.length) return alert("Selecciona al menos un registro.");
+          openDeleteModal(ids);
+        });
+        selectAll.addEventListener("change", function () {
+          document.querySelectorAll(".row-check").forEach((i) => (i.checked = selectAll.checked));
+        });
+        searchInput.addEventListener("input", applyFilter);
+        tableBody.addEventListener("click", function (event) {
+          const btn = event.target.closest(".btn-delete-one");
+          if (btn) openDeleteModal([btn.dataset.id]);
+        });
+
+        btnConfirmDelete.addEventListener("click", function () {
+          deleteByIds(pendingDeleteIds);
+          closeDeleteModal();
+        });
+        btnCancelDelete.addEventListener("click", closeDeleteModal);
+        deleteBackdrop.addEventListener("click", closeDeleteModal);
+
+        document.getElementById("btnApplyCount").addEventListener("click", function () {
+          syncTextDraftFromInputs();
+          const n = Number(segmentsCountInput.value);
+          if (!Number.isInteger(n) || n < 2 || n > 16) return showWheelMessage("La cantidad debe estar entre 2 y 16.", false);
+          const base = wheelConfig.segments;
+          wheelConfig = { segments: Array.from({ length: n }, (_, i) => base[i] || { text: "Premio " + (i + 1), image: "" }) };
+          renderWheelRows();
+          showWheelMessage("Cantidad aplicada. Guarda para publicar cambios.", true);
+        });
+        document.getElementById("btnAddSegment").addEventListener("click", function () {
+          syncTextDraftFromInputs();
+          if (wheelConfig.segments.length >= 16) return showWheelMessage("Máximo 16 divisiones.", false);
+          wheelConfig.segments.push({ text: "Premio " + (wheelConfig.segments.length + 1), image: "" });
+          renderWheelRows();
+        });
+        wheelRowsEl.addEventListener("click", function (event) {
+          const removeDivisionBtn = event.target.closest(".btn-remove-segment");
+          if (removeDivisionBtn) {
+            syncTextDraftFromInputs();
+            const idx = Number(removeDivisionBtn.dataset.index);
+            wheelConfig.segments.splice(idx, 1);
+            if (wheelConfig.segments.length < 2) wheelConfig.segments.push({ text: "Premio " + (wheelConfig.segments.length + 1), image: "" });
+            renderWheelRows();
+            return;
+          }
+          const clearImageBtn = event.target.closest(".btn-clear-image");
+          if (clearImageBtn) {
+            syncTextDraftFromInputs();
+            const idx = Number(clearImageBtn.dataset.index);
+            if (wheelConfig.segments[idx]) wheelConfig.segments[idx].image = "";
+            renderWheelRows();
+          }
+        });
+        wheelRowsEl.addEventListener("change", async function (event) {
+          const fileInput = event.target.closest('input[data-field="image-file"]');
+          if (!fileInput) return;
+          const idx = Number(fileInput.dataset.index);
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          if (!file.type.startsWith("image/")) return showWheelMessage("Selecciona un archivo de imagen válido.", false);
+          try {
+            syncTextDraftFromInputs();
+            const dataUrl = await fileToDataURL(file);
+            if (wheelConfig.segments[idx]) wheelConfig.segments[idx].image = dataUrl;
+            renderWheelRows();
+            showWheelMessage("Imagen cargada. Guarda para aplicar cambios.", true);
+          } catch (_error) {
+            showWheelMessage("No se pudo cargar la imagen.", false);
+          }
+        });
+        document.getElementById("btnSaveWheelConfig").addEventListener("click", function () {
+          const next = syncWheelFromInputs();
+          if (!next) return showWheelMessage("Debes tener al menos 2 divisiones con texto.", false);
+          saveWheelConfig(next);
+          showWheelMessage("Configuración guardada. Ya aplica en ruleta.html", true);
+        });
+        document.getElementById("btnResetWheelConfig").addEventListener("click", function () {
+          wheelConfig = deepClone(DEFAULT_WHEEL);
+          renderWheelRows();
+          saveWheelConfig(wheelConfig);
+          showWheelMessage("Configuración restaurada por defecto.", true);
+        });
+        window.addEventListener("storage", function (event) {
+          if (event.key === STORAGE_KEY) reloadRecords();
+          if (event.key === WHEEL_KEY) {
+            wheelConfig = loadWheelConfig();
+            renderWheelRows();
+          }
+        });
+
+        setView("registros");
+        reloadRecords();
+        renderWheelRows();
+      })();
+    </script>
+  </body>
+</html>

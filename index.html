@@ -1,0 +1,344 @@
+<!doctype html>
+<html class="dark" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MG Argentina | Registro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ff2b2b",
+              ember: "#b90d0d",
+              bgdeep: "#080809",
+              ink: "#f4f4f5",
+              muted: "#9b9ba3",
+            },
+            fontFamily: {
+              display: ["Sora", "sans-serif"],
+              body: ["Manrope", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+        background:
+          radial-gradient(
+            circle at 14% 10%,
+            rgba(255, 43, 43, 0.12),
+            transparent 26%
+          ),
+          radial-gradient(
+            circle at 88% 86%,
+            rgba(255, 43, 43, 0.09),
+            transparent 24%
+          ),
+          #080809;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(13px);
+      }
+      .field-dark {
+        background: rgba(255, 255, 255, 0.03) !important;
+        color: #f4f4f5 !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+      }
+      .field-dark::placeholder {
+        color: #80808b;
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-logo .st0 {
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body class="text-ink min-h-screen">
+    <div
+      class="fixed top-[-140px] left-[-80px] w-[340px] h-[340px] rounded-full bg-primary/20 blur-[110px] pointer-events-none"
+    ></div>
+    <div
+      class="fixed bottom-[-160px] right-[-90px] w-[390px] h-[390px] rounded-full bg-primary/12 blur-[125px] pointer-events-none"
+    ></div>
+
+    <header class="glass border-b border-white/10 sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between"
+      >
+        <a class="brand-link font-display text-lg md:text-xl font-extrabold uppercase tracking-tight" href="index.html">
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 77">
+            <path class="st0" d="M76.65,24.21c-0.07-0.9-0.42-1.75-1.01-2.44c-1.54-1.79-5-5.69-9.82-10.51c-4.82-4.82-8.72-8.28-10.51-9.82c-0.68-0.59-1.54-0.95-2.44-1.01c-2.29-0.17-7.32-0.48-14.37-0.48c-7.05,0-12.08,0.31-14.37,0.48c-0.9,0.07-1.75,0.42-2.44,1.01c-1.79,1.54-5.69,5-10.51,9.82c-4.99,4.99-8.33,8.77-9.83,10.51c-0.59,0.68-0.94,1.53-1.01,2.43c-0.17,2.28-0.48,7.32-0.48,14.38c0,6.82,0.31,12.02,0.49,14.37c0.07,0.9,0.42,1.76,1.01,2.44c1.49,1.74,4.83,5.52,9.82,10.5c4.82,4.82,8.72,8.28,10.51,9.82c0.68,0.59,1.54,0.78,2.44,0.85c2.29,0.18,7.32,0.48,14.37,0.48s12.08-0.31,14.37-0.48c0.9-0.07,1.75-0.26,2.44-0.85c1.79-1.54,5.69-5,10.51-9.82c4.99-4.99,8.32-8.76,9.82-10.5c0.59-0.69,0.94-1.54,1.01-2.44c0.17-2.35,0.49-7.56,0.49-14.37C77.13,31.53,76.83,26.5,76.65,24.21z M73.61,51.92c-0.06,0.76-0.36,1.48-0.85,2.06c-1.34,1.57-4.44,5.08-9.11,9.75c-4.51,4.51-8.15,7.73-9.76,9.11c-0.58,0.5-1.3,0.8-2.06,0.86c-2.06,0.16-6.73,0.45-13.33,0.45s-11.27-0.29-13.33-0.45c-0.76-0.06-1.48-0.36-2.06-0.86c-1.61-1.38-5.24-4.6-9.76-9.11c-4.67-4.67-7.76-8.18-9.11-9.75c-0.5-0.58-0.8-1.3-0.85-2.06c-0.16-2.11-0.46-6.96-0.46-13.34c0-6.61,0.29-11.3,0.45-13.35c0.06-0.76,0.36-1.47,0.85-2.05c1.34-1.56,4.44-5.08,9.12-9.76c4.51-4.51,8.15-7.73,9.76-9.11c0.58-0.5,1.3-0.8,2.06-0.86C27.23,3.3,31.9,3.01,38.5,3.01c6.6,0,11.27,0.29,13.33,0.45c0.76,0.06,1.48,0.36,2.06,0.86c1.61,1.38,5.24,4.59,9.76,9.11c4.51,4.51,7.73,8.15,9.11,9.76c0.5,0.58,0.8,1.3,0.86,2.06c0.16,2.06,0.45,6.73,0.45,13.33C74.07,44.97,73.77,49.81,73.61,51.92z"></path>
+            <path class="st0" d="M69.32,31.29c-0.05-2.58-0.26-4.84-0.33-5.34c-0.11-0.21-0.39-0.52-0.56-0.71c-2.21-2.51-4.44-4.93-7.48-7.95c-5.9-5.87-9.06-8.65-9.84-9.2c-0.58-0.06-1.66-0.15-4.57-0.28c-2.32-0.1-5.25-0.17-5.5-0.15c-0.01,0.52-0.05,39.26-0.01,61.29c0,0.4,0.01,0.53,0.01,0.53s6.8,0.06,10.09-0.4c2.25-1.89,6.52-5.92,9.63-9.03c3.32-3.36,6.18-6.42,6.9-7.28c0.3-0.36,0.98-1.09,1.34-1.59c0.05-0.42,0.08-0.78,0.13-1.58c0.24-3.89,0.29-10.87,0.29-11.1c-0.3-0.02-10.48-0.01-10.71,0c-0.01,0.17,0.01,5.35,0.01,5.38c0.12,0.01,5,0,5.17,0c0,0.09-0.14,4.41-0.25,5.13c-0.39,0.54-1.01,1.1-1.7,1.88c-0.75,0.84-1.82,1.97-4.03,4.24c-2.77,2.83-7.07,6.86-8.99,8.56c0.02-0.26-0.05-49.79-0.02-50.29c0.51,0.42,1.71,1.53,2.05,1.84c2.34,2.2,4.78,4.44,6.77,6.52c2.91,3.04,5.82,6.2,5.94,6.42c0.04,0.23,0.16,2.87,0.16,3.09c0.2,0.02,5.27-0.01,5.47,0.01"></path>
+            <path class="st0" d="M28.04,69.23c0.82,0.04,4.16,0.23,7.23,0.24c0.27,0,0.61,0.01,0.75,0c0.01-0.29,0-0.43,0-0.69c0-22.6,0-60.52,0-60.52s-0.02-0.23-0.03-0.6c-0.21-0.01-1.83-0.04-3.88,0.06c-1.99,0.09-3.9,0.16-4.08,0.18c-0.07,0.17-2.57,5.27-5.12,11.61c-3.34,8.29-4.72,12.41-4.72,12.41s-0.12-0.16-1.16-1.92c-1.72-2.93-3.55-6.17-4.58-7.68c-0.18-0.26-0.5-0.72-0.5-0.72s-0.05,0.02-0.33,0.28c-0.59,0.55-2.95,3.23-3.45,3.81c-0.24,0.28-0.17,0.26-0.19,0.35c-0.04,0.54-0.33,4.86-0.39,11.5c-0.06,6.83,0.1,10.42,0.41,13.64c0.75,0.94,1.31,1.63,2.98,3.4c0.94,0.99,2.68,2.81,2.7,2.81c0,0-0.22-3.05-0.24-3.59c-0.21-4.24-0.38-8.17-0.41-13.07c-0.01-0.52-0.01-5.89-0.01-5.89l2.55,4.45l3.62,6.42l0.12,0.1c1.28-3.41,2.91-8.03,4.62-12.5c1.34-3.5,2.74-6.81,3.96-9.96c0.08-0.08,0.17-0.37,0.17-0.37s0.04,6.16,0,7.28c0,17.73-0.01,29.31,0.01,38.96"></path>
+          </svg>
+          <span>MG Mar del Plata</span>
+        </a>
+        <button
+          class="md:hidden p-2 rounded-lg border border-white/15"
+          id="navToggle"
+          type="button"
+        >
+          &#9776;
+        </button>
+        <nav class="hidden md:flex items-center gap-2 text-sm font-semibold">
+          <a
+            class="px-4 py-2 rounded-lg bg-primary/15 text-primary border border-primary/35"
+            href="index.html"
+            >Registro</a
+          >
+          <a
+            class="px-4 py-2 rounded-lg text-slate-300 hover:bg-white/10"
+            href="ruleta.html"
+            >Ruleta</a
+          >
+          <a
+            class="px-4 py-2 rounded-lg text-slate-300 hover:bg-white/10"
+            href="panel.html"
+            >Panel</a
+          >
+        </nav>
+      </div>
+      <div class="hidden md:hidden px-4 pb-4" id="mobileNav">
+        <div class="glass rounded-xl p-2 space-y-1">
+          <a
+            class="block px-3 py-2 rounded-lg bg-primary/15 text-primary border border-primary/35"
+            href="index.html"
+            >Registro</a
+          >
+          <a
+            class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10"
+            href="ruleta.html"
+            >Ruleta</a
+          >
+          <a
+            class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10"
+            href="panel.html"
+            >Panel</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main
+      class="flex-1 flex items-center justify-center p-6 lg:p-12 relative z-10"
+    >
+      <section
+        class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+      >
+        <div class="space-y-5">
+          <p
+            class="inline-flex px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-bold tracking-wider uppercase"
+          >
+            Experiencia MG
+          </p>
+          <h2
+            class="font-display text-4xl md:text-6xl font-extrabold leading-tight"
+          >
+            Registro <span class="text-primary">de visitantes</span>
+          </h2>
+          <p class="text-muted text-base md:text-lg max-w-xl">
+            Completa tus datos para participar de experiencias y acceder a la
+            ruleta de premios.
+          </p>
+        </div>
+
+        <div
+          class="glass rounded-2xl p-6 md:p-8 border-t-2 border-t-primary/70 shadow-[0_0_45px_rgba(255,43,43,.15)]"
+        >
+          <form class="space-y-4" id="registrationForm" novalidate>
+            <div>
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-muted"
+                >Nombre y apellido</label
+              >
+              <input
+                class="field-dark mt-1 w-full rounded-xl h-12"
+                id="fullName"
+                name="fullName"
+                placeholder="Ej: Juan Perez"
+                required
+                type="text"
+              />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  class="text-xs font-bold uppercase tracking-wider text-muted"
+                  >DNI</label
+                >
+                <input
+                  class="field-dark mt-1 w-full rounded-xl h-12"
+                  id="dni"
+                  name="dni"
+                  placeholder="Numero de documento"
+                  required
+                  type="text"
+                />
+              </div>
+              <div>
+                <label
+                  class="text-xs font-bold uppercase tracking-wider text-muted"
+                  >Localidad</label
+                >
+                <input
+                  class="field-dark mt-1 w-full rounded-xl h-12"
+                  id="city"
+                  name="city"
+                  placeholder="Ciudad"
+                  required
+                  type="text"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-muted"
+                >Correo electrónico</label
+              >
+              <input
+                class="field-dark mt-1 w-full rounded-xl h-12"
+                id="email"
+                name="email"
+                placeholder="usuario@ejemplo.com"
+                type="email"
+              />
+            </div>
+            <div>
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-muted"
+                >Teléfono</label
+              >
+              <input
+                class="field-dark mt-1 w-full rounded-xl h-12"
+                id="phone"
+                name="phone"
+                placeholder="11 1234 5678"
+                type="tel"
+              />
+            </div>
+            <div>
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-muted"
+                >Interés</label
+              >
+              <textarea
+                class="field-dark mt-1 w-full rounded-xl p-3 resize-none"
+                id="interest"
+                name="interest"
+                placeholder="Modelo o consulta"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+              <button
+                class="w-full bg-primary hover:bg-ember text-white font-bold py-3 rounded-xl transition-all"
+                type="submit"
+              >
+                Guardar registro
+              </button>
+              <a
+                class="w-full py-3 rounded-xl border border-primary/35 text-center text-sm font-semibold hover:bg-primary/10 transition-all"
+                href="panel.html"
+                >Ver panel</a
+              >
+            </div>
+            <p
+              aria-live="polite"
+              class="hidden text-center text-sm font-semibold"
+              id="formMessage"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        document
+          .getElementById("navToggle")
+          .addEventListener("click", function () {
+            document.getElementById("mobileNav").classList.toggle("hidden");
+          });
+
+        const STORAGE_KEY = "mg_argentina_registros";
+        const form = document.getElementById("registrationForm");
+        const formMessage = document.getElementById("formMessage");
+
+        function readRecords() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_error) {
+            return [];
+          }
+        }
+        function writeRecords(records) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+        function showMessage(text, ok) {
+          formMessage.textContent = text;
+          formMessage.classList.remove(
+            "hidden",
+            "text-emerald-400",
+            "text-red-400",
+          );
+          formMessage.classList.add(ok ? "text-emerald-400" : "text-red-400");
+        }
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const hasEmail = form.email.value.trim().length > 0;
+          const hasPhone = form.phone.value.trim().length > 0;
+          if (!hasEmail && !hasPhone) {
+            showMessage("Debes ingresar correo o teléfono.", false);
+            form.email.focus();
+            return;
+          }
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            showMessage("Completa los campos obligatorios.", false);
+            return;
+          }
+          const record = {
+            id:
+              window.crypto && window.crypto.randomUUID
+                ? window.crypto.randomUUID()
+                : String(Date.now()),
+            fullName: form.fullName.value.trim(),
+            dni: form.dni.value.trim(),
+            city: form.city.value.trim(),
+            email: form.email.value.trim(),
+            phone: form.phone.value.trim(),
+            interest: form.interest.value.trim(),
+            createdAt: new Date().toISOString(),
+          };
+          const records = readRecords();
+          records.unshift(record);
+          writeRecords(records);
+          form.reset();
+          showMessage("Registro guardado correctamente.", true);
+        });
+      })();
+    </script>
+  </body>
+</html>
